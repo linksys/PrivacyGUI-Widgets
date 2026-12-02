@@ -141,6 +141,51 @@ void main() {
       expect(gapFinder, findsNothing);
     });
 
+    // A screen reader announces the checkbox and its text as one node, the
+    // identifier's.
+    testWidgets('AppCheckbox without a semanticLabel is announced by its text',
+        (WidgetTester tester) async {
+      final semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testableMaterialWidget(
+          child: AppCheckbox(
+            identifier: 'agree',
+            value: true,
+            text: 'Agree',
+            onChanged: (_) {},
+          ),
+        ),
+      );
+
+      final label =
+          tester.getSemantics(find.bySemanticsIdentifier('agree')).label;
+      semantics.dispose();
+
+      expect(label, 'Agree');
+    });
+
+    testWidgets('AppCheckbox announces its semanticLabel as a checkbox',
+        (WidgetTester tester) async {
+      final semantics = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testableMaterialWidget(
+          child: AppCheckbox(
+            identifier: 'agree',
+            value: true,
+            semanticLabel: 'terms',
+            text: 'Agree',
+            onChanged: (_) {},
+          ),
+        ),
+      );
+
+      final label =
+          tester.getSemantics(find.bySemanticsIdentifier('agree')).label;
+      semantics.dispose();
+
+      expect(label, 'terms checkbox\nAgree');
+    });
+
     testWidgets('AppCheckbox shows error styling', (WidgetTester tester) async {
       await tester.pumpWidget(
         testableMaterialWidget(

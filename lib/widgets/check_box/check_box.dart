@@ -39,7 +39,9 @@ class AppCheckbox extends StatelessWidget {
       children: [
         Checkbox(
           value: value,
-          semanticLabel: '$semanticLabel checkbox',
+          // Without a semanticLabel, the text beside the box is its name.
+          semanticLabel:
+              semanticLabel == null ? null : '$semanticLabel checkbox',
           fillColor:
               WidgetStateProperty.resolveWith<Color>((Set<WidgetState> states) {
             if (states.contains(WidgetState.selected)) {
